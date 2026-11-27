@@ -126,7 +126,7 @@ public final class AnnotatedMethod
 
     @Override
     public int getParameterCount() {
-        return _method.getParameterCount();
+        return _method.getParameterTypes().length;
     }
 
     @Override
