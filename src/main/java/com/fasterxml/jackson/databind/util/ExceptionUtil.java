@@ -48,13 +48,18 @@ public class ExceptionUtil {
      * @return whether the <code>Throwable</code> is a fatal error
      */
     private static boolean isFatal(Throwable throwable) {
+        try {
+            Class<?> c = Class.forName("java.lang.BootstrapMethodError");
+            if (c.isInstance(throwable)) return true;
+        } catch (ClassNotFoundException ok) {
+            // BootstrapMethodError is not available: fall through
+        }
         return (throwable instanceof VirtualMachineError
                 || throwable instanceof ThreadDeath
                 || throwable instanceof InterruptedException
                 || throwable instanceof ClassCircularityError
                 || throwable instanceof ClassFormatError
                 || throwable instanceof IncompatibleClassChangeError
-                || throwable instanceof BootstrapMethodError
                 || throwable instanceof VerifyError
         );
     }
